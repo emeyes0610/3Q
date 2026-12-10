@@ -1,0 +1,41 @@
+<!--views/index.ejs-->
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>授業質問&解決Q&Aサイト</title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+  </head>
+  <body>
+    <h1>授業質問&解決Q&Aサイト</h1>
+    <form action="/search" method="GET">
+     <p>キーワード検索：</p>
+      <input type="text" name="keyword">
+      <button type="submit">検索</button>
+    </form>
+    <h2>新しい質問を追加</h2>
+    <form method="post" action="/">
+      <h3>質問タイトル</h3>
+      <input type="text" name="title">
+      <h3>質問内容</h3>
+      <textarea name="text"></textarea>
+      <h3>投稿者名</h3>
+      <input type="text" name="name">
+      <h3>カテゴリ</h3>
+      <select name="category" required>
+        <option value="class">授業</option>
+        <option value="project">課外活動</option>
+        <option value="other">その他</option>
+      </select>
+      <button type="submit">追加</button>
+    </form>
+    <% for(let i = 0; i < question.length; i++) { %>
+      <div class="card">
+        <h2><%= question[i].title %></h2>
+          <form method="get" action="/detail">
+            <input type="hidden" name="id" value="<%= question[i].id %>">
+            <button type="submit">詳細</button>
+          </form>
+      </div>
+    <% } %>
+  </body>
+</html>

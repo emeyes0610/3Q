@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <title>質問詳細</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+  </head>
+  <body>
+    <h1>質問詳細</h1>
+
+    <div class="card">
+      <h2><%= question.title %></h2>
+      <p>質問内容：<%= question.text %></p>
+      <p>投稿者：<%= question.name %></p>
+
+      <% if (question.category === "class") { %>
+        <p>カテゴリ：授業</p>
+      <% } else if (question.category === "project") { %>
+        <p>カテゴリ：課外活動</p>
+      <% } else if (question.category === "other") { %>
+        <p>カテゴリ：その他</p>
+      <% } %>
+
+      <form method="get" action="/edit">
+        <input type="hidden" name="id" value="<%= question.id %>">
+        <button type="submit">質問を編集</button>
+      </form>
+
+      <form method="get" action="/answer">
+        <input type="hidden" name="id" value="<%= question.id %>">
+        <button type="submit">回答する</button>
+      </form>
+
+      <form method="post" action="/delete" onsubmit="return confirm('本当にこの質問を削除しますか？');">
+        <input type="hidden" name="id" value="<%= question.id %>">
+        <button type="submit">削除</button>
+      </form>
+    </div>
+    <h2>回答一覧（<%= question.answers.length %>件）</h2>
+
+    <% for(let i = 0; i < question.answers.length; i++) { %>
+      <div class="card">
+        <p><%= question.answers[i].text %></p>
+        <p>回答者：<%= question.answers[i].name %></p>
+
+        <form method="post" action="/answerDelete"
+          onsubmit="return confirm('本当にこの回答を削除しますか？');">
+
+          <input type="hidden" name="id" value="<%= question.answers[i].id %>">
+          <button type="submit">回答を削除</button>
+        </form>
+
+      </div>
+    <% } %>
+
+    <% if (question.answers.length === 0) { %>
+      <p>まだ回答がありません。</p>
+    <% } %>
+    <button type="button" onclick="history.back()">戻る</button>
+  </body>
+</html>

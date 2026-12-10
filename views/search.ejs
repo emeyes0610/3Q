@@ -1,0 +1,57 @@
+<!-- views/search.ejs -->
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <title>キーワード検索結果</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+  </head>
+  <body>
+    <form action="/search" method="GET">
+      <input type="hidden" name="keyword" value="<%= keyword %>">
+
+      <select name="category">
+        <option value="all" <%= category === "all" ? "selected" : "" %>>
+          全て表示
+        </option>
+        <option value="class" <%= category === "class" ? "selected" : "" %>>
+          授業
+        </option>
+        <option value="project" <%= category === "project" ? "selected" : "" %>>
+          課外活動
+        </option>
+        <option value="other" <%= category === "other" ? "selected" : "" %>>
+          その他
+        </option>
+      </select>
+
+      <button type="submit">絞り込み</button>
+    </form>
+    <div>
+      <h1>キーワード検索結果「<%= keyword %>」</h1>
+      <% for(let i = 0; i < question.length; i++) { %>
+        <div class="card">
+          <h2><%= question[i].title %></h2>
+          <p>質問内容：<%= question[i].text %></p>
+          <p>投稿者：<%= question[i].name %></p>
+          <% if (question[i].category === "class") {
+            %>カテゴリ：授業<%
+          } else if (question[i].category === "project") {
+            %>カテゴリ：課外活動<%
+          } else if (question[i].category === "other") {
+            %>カテゴリ：その他<%
+          } %>
+          <form method="get" action="/detail">
+            <input type="hidden" name="id" value="<%= question[i].id %>">
+            <button type="submit">詳細</button>
+          </form>
+        </div>
+      <% } %>
+      <% if (question.length === 0) { %>
+        <p>検索結果は0件です</p>
+      <% } %>
+      <button onClick="location.href='/'">戻る</button>
+    </div>
+  </body>
+</html>
+

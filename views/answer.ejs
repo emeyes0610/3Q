@@ -1,0 +1,24 @@
+<!-- views/answer.ejs -->
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>anser</title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+  </head>
+  <body>
+    <h2><%= question.title %></h2>
+    <p><%= question.text %></p>
+    <h2>新しい回答を追加</h2>
+    <form method="post" action="/answer">
+        <input type="hidden" name="id" value="<%= question.id %>">
+        <h3>回答内容</h3>
+        <textarea name="text"></textarea>
+        <h3>回答者名</h3>
+        <input type="text" name="name">
+        <button type="submit">追加</button>
+    </form>
+        <button onclick="location.href='/detail?id=<%= question.id %>'">
+            戻る
+        </button>
+  </body>
+</html>

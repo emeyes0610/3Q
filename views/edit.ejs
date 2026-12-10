@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <title>質問を編集</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+  </head>
+  <body>
+    <h1>質問を編集</h1>
+
+    <form method="post" action="/edit">
+
+      <input type="hidden" name="id" value="<%= question.id %>">
+
+      <h3>質問タイトル</h3>
+      <input type="text" name="title" value="<%= question.title %>">
+
+      <h3>質問内容</h3>
+      <textarea name="text"><%= question.text %></textarea>
+
+      <p>投稿者名：<%= question.name %></p>
+
+      <h3>カテゴリ</h3>
+      <select name="category">
+        <option value="class" <%= question.category === "class" ? "selected" : "" %>>授業</option>
+        <option value="project" <%= question.category === "project" ? "selected" : "" %>>課外活動</option>
+        <option value="other" <%= question.category === "other" ? "selected" : "" %>>その他</option>
+      </select>
+
+      <button type="submit">保存</button>
+    </form>
+
+    <button onclick="location.href='/detail?id=<%= question.id %>'">
+      キャンセル
+    </button>
+
+  </body>
+</html>

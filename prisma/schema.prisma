@@ -1,0 +1,38 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
+}
+
+enum Category {
+  class
+  project
+  other
+}
+
+model question {
+  id Int @id @default(autoincrement())
+  title   String
+  text String
+  name String
+  category Category
+  answers  answer[]
+}
+
+model answer {
+  id         Int      @id @default(autoincrement())
+  text       String
+  name       String
+  questionId Int
+  question   question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+}
