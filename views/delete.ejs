@@ -1,13 +1,51 @@
-<!--views/delete.ejs-->
+<!-- views/delete.ejs -->
 <!DOCTYPE html>
-<html>
+<html lang="ja">
   <head>
-    <title>DELETE</title>
-    <link rel="stylesheet" href="/stylesheets/style.css" />
+    <meta charset="UTF-8">
+    <title>質問の削除完了</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+
+    <style>
+      body {
+        font-family: "ヒラギノ角ゴ ProN W3",
+          HiraKakuProN-W3, 游ゴシック, "Yu Gothic",
+          メイリオ, Meiryo, Verdana, Helvetica,
+          Arial, sans-serif;
+        padding: 15px 50px;
+        color: #004c97;
+      }
+
+      h1 {
+        color: #004c97;
+        font-size: 20px;
+        margin: 0 0 20px;
+      }
+
+      button {
+        background-color: #15722c;
+        color: #ffffff;
+        border: 1px solid #15722c;
+        border-radius: 5px;
+        padding: 6px 16px;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      button:hover {
+        background-color: #ffffff;
+        color: #15722c;
+        border-color: #15722c;
+      }
+    </style>
   </head>
+
   <body>
+    <%- include('partials/header') %>
     <h1>質問を削除しました</h1>
-    
-    <button type="button" onclick="location.href='/'">戻る</button>
+
+    <button type="button" onclick="location.href='/'">
+      戻る
+    </button>
   </body>
 </html>

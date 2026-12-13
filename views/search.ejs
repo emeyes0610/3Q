@@ -5,53 +5,205 @@
     <meta charset="UTF-8" />
     <title>キーワード検索結果</title>
     <link rel="stylesheet" href="/stylesheets/style.css">
+
+    <style>
+      body {
+        font-family: "ヒラギノ角ゴ ProN W3",
+          HiraKakuProN-W3, 游ゴシック, "Yu Gothic",
+          メイリオ, Meiryo, Verdana, Helvetica,
+          Arial, sans-serif;
+        padding: 15px 50px;
+        color: #004c97;
+      }
+
+      h1 {
+        color: #004c97;
+        font-size: 30px;
+        margin: 0;
+      }
+
+      h2 {
+        color: #004c97;
+        font-size: 20px;
+        margin: 0 0 15px;
+      }
+
+      p {
+        color: #004c97;
+        font-size: 15px;
+        margin: 10px 0;
+      }
+
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 20px;
+      }
+
+      .search-form {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0;
+      }
+
+      select {
+        background-color: #ffffff;
+        color: #004c97;
+        border: 1px solid #15722c;
+        border-radius: 5px;
+        padding: 8px;
+      }
+
+      button {
+        background-color: #15722c;
+        color: #ffffff;
+        border: 1px solid #15722c;
+        border-radius: 5px;
+        padding: 6px 16px;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      button:hover {
+        background-color: #ffffff;
+        color: #15722c;
+        border-color: #15722c;
+      }
+
+      .card {
+        background-color: transparent;
+        padding: 15px 0;
+        margin-bottom: 15px;
+        border-bottom: 1px solid #cccccc;
+        overflow-wrap: anywhere;
+      }
+
+      .card h2 {
+        margin: 0 0 10px;
+      }
+
+      .card p {
+        margin: 8px 0;
+      }
+
+      .card form {
+        margin-top: 15px;
+      }
+
+      .back-button {
+        margin-top: 5px;
+      }
+    </style>
   </head>
+
   <body>
-    <form action="/search" method="GET">
-      <input type="hidden" name="keyword" value="<%= keyword %>">
 
-      <select name="category">
-        <option value="all" <%= category === "all" ? "selected" : "" %>>
-          全て表示
-        </option>
-        <option value="class" <%= category === "class" ? "selected" : "" %>>
-          授業
-        </option>
-        <option value="project" <%= category === "project" ? "selected" : "" %>>
-          課外活動
-        </option>
-        <option value="other" <%= category === "other" ? "selected" : "" %>>
-          その他
-        </option>
-      </select>
-
-      <button type="submit">絞り込み</button>
-    </form>
-    <div>
+    <div class="header">
       <h1>キーワード検索結果「<%= keyword %>」</h1>
-      <% for(let i = 0; i < question.length; i++) { %>
-        <div class="card">
-          <h2><%= question[i].title %></h2>
-          <p>質問内容：<%= question[i].text %></p>
-          <p>投稿者：<%= question[i].name %></p>
-          <% if (question[i].category === "class") {
-            %>カテゴリ：授業<%
-          } else if (question[i].category === "project") {
-            %>カテゴリ：課外活動<%
-          } else if (question[i].category === "other") {
-            %>カテゴリ：その他<%
-          } %>
-          <form method="get" action="/detail">
-            <input type="hidden" name="id" value="<%= question[i].id %>">
-            <button type="submit">詳細</button>
-          </form>
-        </div>
-      <% } %>
-      <% if (question.length === 0) { %>
-        <p>検索結果は0件です</p>
-      <% } %>
-      <button onClick="location.href='/'">戻る</button>
+
+      <form action="/search" method="GET" class="search-form">
+        <input type="hidden" name="keyword" value="<%= keyword %>">
+
+        <select name="category">
+          <option value="all" <%= category === "all" ? "selected" : "" %>>
+            全て表示
+          </option>
+
+          <option value="class" <%= category === "class" ? "selected" : "" %>>
+            授業
+          </option>
+
+          <option value="project" <%= category === "project" ? "selected" : "" %>>
+            課外活動
+          </option>
+
+          <option value="other" <%= category === "other" ? "selected" : "" %>>
+            その他
+          </option>
+        </select>
+
+        <select name="status">
+
+          <option value="all" <%= status === "all" ? "selected" : "" %>>
+            すべて
+          </option>
+
+          <option value="resolved" <%= status === "resolved" ? "selected" : "" %>>
+            解決済み
+          </option>
+
+          <option value="unresolved" <%= status === "unresolved" ? "selected" : "" %>>
+            未解決
+          </option>
+
+        </select>
+
+        <select name="sort">
+
+          <option value="new" <%= sort === "new" ? "selected" : "" %>>
+            新着順
+          </option>
+
+          <option value="most" <%= sort === "most" ? "selected" : "" %>>
+            回答が多い順
+          </option>
+
+        </select>
+        <button type="submit">絞り込み</button>
+      </form>
     </div>
+
+    <p>検索結果：<%= question.length %>件</p>
+
+    <% for(let i = 0; i < question.length; i++) { %>
+
+      <div class="card">
+        <h2>
+          <%= question[i].title %>
+
+          <% if (question[i].resolved) { %>
+            <span class="resolved-label">解決済み</span>
+          <% } else { %>
+            <span class="unresolved-label">未解決</span>
+          <% } %>
+
+        </h2>
+
+        <p>質問内容：<%= question[i].text %></p>
+        <p>投稿者：<%= question[i].name %></p>
+        <p>回答件数：<%= question[i]._count.answers %>件</p>
+
+        <% if (question[i].category === "class") { %>
+          <p>カテゴリ：授業</p>
+        <% } else if (question[i].category === "project") { %>
+          <p>カテゴリ：課外活動</p>
+        <% } else if (question[i].category === "other") { %>
+          <p>カテゴリ：その他</p>
+        <% } %>
+
+        <form method="get" action="/detail">
+          <input type="hidden" name="id" value="<%= question[i].id %>">
+          <button type="submit">詳細</button>
+          <input type="hidden" name="from" value="search">
+          <input type="hidden" name="keyword" value="<%= keyword %>">
+          <input type="hidden" name="category" value="<%= category %>">
+          <input type="hidden" name="status" value="<%= status %>">
+          <input type="hidden" name="sort" value="<%= sort %>">
+        </form>
+      </div>
+
+    <% } %>
+
+    <% if (question.length === 0) { %>
+      <p>検索結果は0件です</p>
+    <% } %>
+
+    <button class="back-button" onclick="location.href='/'">
+      戻る
+    </button>
+
   </body>
 </html>
-

@@ -4,11 +4,92 @@
     <meta charset="UTF-8">
     <title>質問を編集</title>
     <link rel="stylesheet" href="/stylesheets/style.css">
+
+    <style>
+      body {
+        font-family: "ヒラギノ角ゴ ProN W3",
+          HiraKakuProN-W3, 游ゴシック, "Yu Gothic",
+          メイリオ, Meiryo, Verdana, Helvetica,
+          Arial, sans-serif;
+        padding: 15px 50px;
+        color: #004c97;
+      }
+
+      h1 {
+        color: #004c97;
+        font-size: 30px;
+        margin: 0 0 30px;
+      }
+
+      .question-form {
+        display: grid;
+        grid-template-columns: 120px 300px;
+        align-items: start;
+        gap: 15px;
+      }
+
+      .question-form h3 {
+        margin: 0;
+        text-align: left;
+      }
+
+      .question-form p {
+        margin: 0;
+        padding: 8px 0;
+      }
+
+      input, textarea, select {
+        background-color: #ffffff;
+        color: #004c97;
+        border: 1px solid #15722c;
+        border-radius: 5px;
+        padding: 8px;
+      }
+
+      textarea {
+        height: 80px;
+      }
+
+      button {
+        background-color: #15722c;
+        color: #ffffff;
+        border: 1px solid #15722c;
+        border-radius: 5px;
+        padding: 6px 16px;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      button:hover {
+        background-color: #ffffff;
+        color: #15722c;
+        border-color: #15722c;
+      }
+
+      .edit-buttons {
+        grid-column: 2;
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+      }
+
+      .cancel-button {
+        background-color: #ffffff;
+        color: #15722c;
+      }
+
+      .cancel-button:hover {
+        background-color: #15722c;
+        color: #ffffff;
+      }
+    </style>
   </head>
+
   <body>
+    <%- include('partials/header') %>
     <h1>質問を編集</h1>
 
-    <form method="post" action="/edit">
+    <form method="post" action="/edit" class="question-form">
 
       <input type="hidden" name="id" value="<%= question.id %>">
 
@@ -18,21 +99,31 @@
       <h3>質問内容</h3>
       <textarea name="text"><%= question.text %></textarea>
 
-      <p>投稿者名：<%= question.name %></p>
+      <h3>投稿者名</h3>
+      <p><%= question.name %></p>
 
       <h3>カテゴリ</h3>
       <select name="category">
-        <option value="class" <%= question.category === "class" ? "selected" : "" %>>授業</option>
-        <option value="project" <%= question.category === "project" ? "selected" : "" %>>課外活動</option>
-        <option value="other" <%= question.category === "other" ? "selected" : "" %>>その他</option>
+        <option value="class" <%= question.category === "class" ? "selected" : "" %>>
+          授業
+        </option>
+        <option value="project" <%= question.category === "project" ? "selected" : "" %>>
+          課外活動
+        </option>
+        <option value="other" <%= question.category === "other" ? "selected" : "" %>>
+          その他
+        </option>
       </select>
 
-      <button type="submit">保存</button>
+      <div class="edit-buttons">
+        <button type="button" class="cancel-button"
+          onclick="location.href='/detail?id=<%= question.id %>'">
+          キャンセル
+        </button>
+
+        <button type="submit">保存</button>
+      </div>
+
     </form>
-
-    <button onclick="location.href='/detail?id=<%= question.id %>'">
-      キャンセル
-    </button>
-
   </body>
 </html>

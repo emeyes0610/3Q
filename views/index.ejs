@@ -4,38 +4,223 @@
   <head>
     <title>授業質問&解決Q&Aサイト</title>
     <link rel="stylesheet" href="/stylesheets/style.css" />
+    <style>
+      body {
+        font-family:  "ヒラギノ角ゴ ProN W3", HiraKakuProN-W3, 游ゴシック, "Yu Gothic", メイリオ, Meiryo, Verdana, Helvetica, Arial, sans-serif;
+        padding: 15px 50px;
+      }
+      h1{
+        color:#004c97;
+        font-size: 30px;
+      }
+
+
+      .search-form {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0;
+      }
+
+      .search-form p {
+        margin: 0;
+      }
+      p{
+        margin: 0px;
+        color:#004c97;
+        font-size: 15px;
+        font-weight:bold;
+      }
+      h2{
+        margin-top:30px;
+        margin-bottom:20px;
+        color:#004c97;
+        font-size: 20px;
+        font-weight:bold;
+      }
+      .question-form {
+        display: grid;
+        grid-template-columns: 120px 300px;
+        align-items: start;
+        gap: 15px;
+        color:#004c97;
+      }
+
+      .question-form h3 {
+        margin: 0;
+        text-align: left;
+      }
+
+      .question-form textarea {
+        height: 80px;
+      }
+
+      .question-form button {
+        grid-column: 2;
+        justify-self: end;
+      }
+
+      input, textarea, select {
+        background-color: #ffffff;
+        color: #004c97;
+        border: 1px solid #15722c;
+        border-radius: 5px;
+        padding: 8px;
+      }
+      button {
+        background-color: #15722c;
+        color: #ffffff;
+        border: 1px solid #15722c;
+        border-radius: 5px;
+        padding: 6px 16px;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      button:hover {
+        background-color: #ffffff;
+        color: #15722c;
+        border-color: #15722c;
+      }
+      .question-row {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 15px 0;
+        border-bottom: 1px solid #cccccc;
+      }
+
+      .question-row h2 {
+        margin: 0;
+      }
+
+      .question-row form {
+        margin: 0;
+      }
+      .main-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 80px;
+      }
+
+      .question-add {
+        flex-shrink: 0;
+      }
+
+      .question-list {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .question-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        padding: 15px 0;
+        border-bottom: 1px solid #cccccc;
+      }
+
+      .question-row h3 {
+        margin: 0;
+        overflow-wrap: anywhere;
+        font-size: 15px;
+        color: #004c97;
+      }
+
+      .question-row form {
+        margin: 0;
+        flex-shrink: 0;
+      }
+      .user-bar {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+
+      .user-bar form {
+        margin: 0;
+      }
+      .author-label {
+        font-size: 16px;
+        font-weight: bold;
+      }
+      
+    </style>
   </head>
   <body>
-    <h1>授業質問&解決Q&Aサイト</h1>
-    <form action="/search" method="GET">
-     <p>キーワード検索：</p>
-      <input type="text" name="keyword">
-      <button type="submit">検索</button>
-    </form>
-    <h2>新しい質問を追加</h2>
-    <form method="post" action="/">
-      <h3>質問タイトル</h3>
-      <input type="text" name="title">
-      <h3>質問内容</h3>
-      <textarea name="text"></textarea>
-      <h3>投稿者名</h3>
-      <input type="text" name="name">
-      <h3>カテゴリ</h3>
-      <select name="category" required>
-        <option value="class">授業</option>
-        <option value="project">課外活動</option>
-        <option value="other">その他</option>
-      </select>
-      <button type="submit">追加</button>
-    </form>
-    <% for(let i = 0; i < question.length; i++) { %>
-      <div class="card">
-        <h2><%= question[i].title %></h2>
-          <form method="get" action="/detail">
-            <input type="hidden" name="id" value="<%= question[i].id %>">
-            <button type="submit">詳細</button>
-          </form>
+    <%- include('partials/header') %>
+    <div class="main-content">
+
+      <!-- 左側：質問追加 -->
+      <div class="question-add">
+        <h2>新しい質問を追加</h2>
+
+        <form method="post" action="/" class="question-form"
+        onsubmit="return checkQuestion(this);">
+          <h3>質問タイトル</h3>
+          <input type="text" name="title">
+
+          <h3>質問内容</h3>
+          <textarea name="text"></textarea>
+
+          <label class="author-label">投稿者名</label>
+          <p><%= user.name %></p>
+
+          <h3>カテゴリ</h3>
+          <select name="category" required>
+            <option value="class">授業</option>
+            <option value="project">課外活動</option>
+            <option value="other">その他</option>
+          </select>
+
+          <button type="submit">追加</button>
+        </form>
       </div>
-    <% } %>
+
+      <!-- 右側：質問一覧 -->
+      <div class="question-list">
+        <h2>質問一覧</h2>
+
+        <% for(let i = 0; i < question.length; i++) { %>
+          <div class="card question-row">
+            <div class="question-title-group">
+
+              <h3><%= question[i].title %></h3>
+
+              <% if (question[i].resolved) { %>
+                <span class="resolved-label">解決済み</span>
+              <% } else { %>
+                <span class="unresolved-label">未解決</span>
+              <% } %>
+
+            </div>
+
+            <form method="get" action="/detail">
+              <input type="hidden" name="id" value="<%= question[i].id %>">
+              <button type="submit">詳細</button>
+              <input type="hidden" name="from" value="home">
+            </form>
+          </div>
+        <% } %>
+      </div>
+
+    </div>
+    <script>
+      function checkQuestion(form) {
+
+        const title = form.elements.title.value.trim();
+        const text = form.elements.text.value.trim();
+
+        if (!title || !text) {
+          alert("必須項目をすべて入力してください");
+          return false;
+        }
+
+        return true;
+      }
+    </script>
   </body>
 </html>

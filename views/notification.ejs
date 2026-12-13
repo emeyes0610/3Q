@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>通知一覧 | 3Q</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+
+  <style>
+    body {
+      padding: 15px 50px;
+      color: #004c97;
+    }
+
+    .notification-card {
+      background-color: #f5f8fb;
+      border-radius: 5px;
+      padding: 15px 20px;
+      margin-bottom: 15px;
+      border: 1px solid #dddddd;
+    }
+
+    .notification-card.unread {
+      background-color: #FFF2EB;
+      border: 1px solid #F26522;
+    }
+
+    .notification-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .unread-text {
+      color: #F26522;
+      font-weight: bold;
+    }
+
+    .read-text {
+      color: #888888;
+    }
+
+    .notification-buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .notification-buttons form {
+      margin: 0;
+    }
+
+    button {
+      background-color: #15722c;
+      color: #ffffff;
+      border: 1px solid #15722c;
+      border-radius: 5px;
+      padding: 6px 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #ffffff;
+      color: #15722c;
+    }
+  </style>
+</head>
+
+<body>
+    <%- include('partials/header') %>
+
+  <h1>通知一覧</h1>
+
+  <p>
+    未読通知：
+    <%= notifications.filter(n => !n.isRead).length %>件
+  </p>
+
+  <% if (notifications.length === 0) { %>
+    <p>通知はありません。</p>
+  <% } %>
+
+  <% for (let i = 0; i < notifications.length; i++) { %>
+
+    <% const n = notifications[i]; %>
+
+    <div class="notification-card <%= n.isRead ? '' : 'unread' %>">
+
+      <div class="notification-header">
+
+        <strong>
+          <%= n.answer.name %>さんが回答しました
+        </strong>
+
+        <% if (n.isRead) { %>
+          <span class="read-text">既読</span>
+        <% } else { %>
+          <span class="unread-text">未読</span>
+        <% } %>
+
+      </div>
+
+      <p>質問：<%= n.answer.question.title %></p>
+
+      <p>回答：<%= n.answer.text %></p>
+
+      <p>
+        <%= n.createdAt.toLocaleString("ja-JP", {
+          timeZone: "Asia/Tokyo"
+        }) %>
+      </p>
+
+      <div class="notification-buttons">
+
+        <form method="get" action="/detail">
+          <input type="hidden" name="id"
+            value="<%= n.answer.questionId %>">
+          <button type="submit">質問を見る</button>
+          <input type="hidden" name="from" value="notification">
+        </form>
+
+        <form method="post" action="/notification">
+          <input type="hidden" name="id"
+            value="<%= n.id %>">
+
+          <button type="submit">
+            <%= n.isRead ? "未読に戻す" : "既読にする" %>
+          </button>
+        </form>
+
+      </div>
+
+    </div>
+
+  <% } %>
+
+  <button type="button" onclick="location.href='/'">
+    戻る
+  </button>
+
+</body>
+</html>

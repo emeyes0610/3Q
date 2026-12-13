@@ -1,0 +1,49 @@
+<header class="common-header">
+
+  <a href="/" class="header-logo">
+    <span class="logo-text">3Q</span>
+    <span class="logo-subtitle">
+      授業質問＆解決Q&Aサイト
+    </span>
+  </a>
+
+
+    <form action="/search" method="get" class="header-search">
+    <input
+        type="text"
+        name="keyword"
+        placeholder="キーワード検索"
+    >
+    <button type="submit">検索</button>
+    </form>
+
+  <nav class="header-nav">
+
+    <a href="/" class="header-link">
+      質問一覧
+    </a>
+
+    <a href="/notification" class="notification-button">
+      通知
+
+      <% if (unreadCount > 0) { %>
+        <span class="notification-count">
+          <%= unreadCount %>
+        </span>
+      <% } %>
+
+    </a>
+
+    
+
+    <span class="header-user">
+      <%= user.name %>さん
+    </span>
+
+    <form action="/logout" method="post">
+      <button type="submit">ログアウト</button>
+    </form>
+
+  </nav>
+
+</header>

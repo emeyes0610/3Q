@@ -4,12 +4,188 @@
     <meta charset="UTF-8">
     <title>質問詳細</title>
     <link rel="stylesheet" href="/stylesheets/style.css">
+    <style>
+  body {
+    font-family: "ヒラギノ角ゴ ProN W3",
+      HiraKakuProN-W3, 游ゴシック, "Yu Gothic",
+      メイリオ, Meiryo, Verdana, Helvetica,
+      Arial, sans-serif;
+    padding: 15px 50px;
+    color: #004c97;
+  }
+
+    h1 {
+    margin: 0 0 20px;
+  }
+
+  .card h2 {
+    margin-top: 0;
+  }
+
+  .card p {
+    margin: 10px 0;
+  }
+
+  h2 {
+    color: #004c97;
+    font-size: 20px;
+  }
+
+  p {
+    font-size: 15px;
+    color: #004c97;
+  }
+
+  button {
+    background-color: #15722c;
+    color: #ffffff;
+    border: 1px solid #15722c;
+    border-radius: 5px;
+    padding: 6px 16px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  button:hover {
+    background-color: #ffffff;
+    color: #15722c;
+    border-color: #15722c;
+  }
+
+  .question-buttons {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+  }
+
+  .question-buttons form {
+    margin: 0;
+  }
+
+  .card {
+    padding: 15px 0;
+    border-bottom: 1px solid #cccccc;
+  }
+  .answer-card {
+    background-color: #f5f8fb;
+    border-radius: 5px;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+  }
+
+  .answer-text {
+    font-weight: bold;
+    font-size: 16px;
+    margin: 0 0 10px;
+  }
+
+  .answer-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .answer-footer p {
+    margin: 0;
+  }
+
+  .answer-footer button {
+    background-color: #ffffff;
+    color: #15722c;
+  }
+
+  .answer-footer button:hover {
+    background-color: #15722c;
+    color: #ffffff;
+  }
+
+  /* ベストアンサー */
+  .best-answer {
+    background-color: #eef7ee;
+    border: 1px solid #15722c;
+  }
+
+  .best-answer-label {
+    color: #15722c;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 0 0 10px;
+  }
+
+  /* 回答の操作ボタン */
+  .answer-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .answer-buttons form {
+    margin: 0;
+  }
+
+  /* 解決状態 */
+  .resolved-label {
+    background-color: #15722c;
+    color: #ffffff;
+    padding: 4px 12px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: bold;
+  }
+
+  .unresolved-label {
+    background-color: #eeeeee;
+    color: #666666;
+    padding: 4px 12px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: bold;
+  }
+
+  /* いいねボタン */
+  .answer-footer .like-button {
+    background-color: #ffffff;
+    color: #888888;
+    border: 1px solid #cccccc;
+    font-size: 16px;
+    min-width: 65px;
+  }
+
+  /* いいね済み */
+  .answer-footer .like-button.liked {
+    background-color: #FFF2EB;
+    color: #F26522;
+    border-color: #F26522;
+  }
+
+  /* マウスを乗せたとき */
+  .answer-footer .like-button:hover {
+    background-color: #FFF2EB;
+    color: #F26522;
+    border-color: #F26522;
+  }
+</style>
   </head>
   <body>
+    <%- include('partials/header') %>
+
+    <a href="<%= backUrl %>" class="back-link">
+      ← <%= backLabel %>
+    </a>
     <h1>質問詳細</h1>
 
     <div class="card">
-      <h2><%= question.title %></h2>
+      <h2>
+        <%= question.title %>
+
+        <% if (question.resolved) { %>
+          <span class="resolved-label">解決済み</span>
+        <% } else { %>
+          <span class="unresolved-label">未解決</span>
+        <% } %>
+      </h2>
       <p>質問内容：<%= question.text %></p>
       <p>投稿者：<%= question.name %></p>
 
@@ -21,41 +197,132 @@
         <p>カテゴリ：その他</p>
       <% } %>
 
-      <form method="get" action="/edit">
-        <input type="hidden" name="id" value="<%= question.id %>">
-        <button type="submit">質問を編集</button>
-      </form>
+      <div class="question-buttons">
+        <% if (question.userId === user.id) { %>
 
-      <form method="get" action="/answer">
-        <input type="hidden" name="id" value="<%= question.id %>">
-        <button type="submit">回答する</button>
-      </form>
+          <form method="post" action="/resolved">
 
-      <form method="post" action="/delete" onsubmit="return confirm('本当にこの質問を削除しますか？');">
-        <input type="hidden" name="id" value="<%= question.id %>">
-        <button type="submit">削除</button>
-      </form>
+            <input type="hidden" name="id"
+              value="<%= question.id %>">
+
+            <button type="submit">
+              <% if (question.resolved) { %>
+                未解決に戻す
+              <% } else { %>
+                解決済みにする
+              <% } %>
+            </button>
+            <input type="hidden" name="returnParams" value="<%= returnParams %>">
+
+          </form>
+
+        <% } %>
+
+        <form method="get" action="/edit">
+          <input type="hidden" name="id" value="<%= question.id %>">
+          <button type="submit">質問を編集</button>
+          <input type="hidden" name="returnParams" value="<%= returnParams %>">
+        </form>
+
+        <form method="get" action="/answer">
+          <input type="hidden" name="id" value="<%= question.id %>">
+          <button type="submit">回答する</button>
+          <input type="hidden" name="returnParams" value="<%= returnParams %>">
+        </form>
+
+        <form method="post" action="/delete"
+          onsubmit="return confirm('本当にこの質問を削除しますか？');">
+          <input type="hidden" name="id" value="<%= question.id %>">
+          <button type="submit">削除</button>
+        </form>
+
+      </div>
     </div>
     <h2>回答一覧（<%= question.answers.length %>件）</h2>
 
-    <% for(let i = 0; i < question.answers.length; i++) { %>
-      <div class="card">
-        <p><%= question.answers[i].text %></p>
-        <p>回答者：<%= question.answers[i].name %></p>
+<% for(let i = 0; i < question.answers.length; i++) { %>
+
+  <div class="answer-card <%= question.bestAnswerId === question.answers[i].id ? 'best-answer' : '' %>">
+
+    <% if (question.bestAnswerId === question.answers[i].id) { %>
+      <p class="best-answer-label">★ ベストアンサー</p>
+    <% } %>
+
+    <p class="answer-text">
+      <%= question.answers[i].text %>
+    </p>
+
+    <div class="answer-footer">
+
+      <p>回答者：<%= question.answers[i].name %></p>
+
+      <div class="answer-buttons">
+
+        <% const isLiked = question.answers[i].likes.some(
+          like => like.userId === user.id
+        ); %>
+
+        <form method="post" action="/like">
+        <input type="hidden" name="returnParams" value="<%= returnParams %>">
+
+          <input type="hidden" name="answerId" value="<%= question.answers[i].id %>">
+
+          <button type="submit"
+            class="like-button <%= isLiked ? 'liked' : '' %>">
+
+            <%= isLiked ? "♥" : "♡" %>
+            <%= question.answers[i].likes.length %>
+
+          </button>
+
+        </form>
+
+        <% if (question.userId === user.id) { %>
+
+          <form method="post" action="/bestAnswer">
+
+            <input type="hidden" name="questionId"
+              value="<%= question.id %>">
+
+            <input type="hidden" name="answerId"
+              value="<%= question.answers[i].id %>">
+
+            <button type="submit">
+              <% if (question.bestAnswerId === question.answers[i].id) { %>
+                選択を解除
+              <% } else { %>
+                ベストアンサーにする
+              <% } %>
+            </button>
+            <input type="hidden" name="returnParams" value="<%= returnParams %>">
+
+          </form>
+
+        <% } %>
 
         <form method="post" action="/answerDelete"
           onsubmit="return confirm('本当にこの回答を削除しますか？');">
 
-          <input type="hidden" name="id" value="<%= question.answers[i].id %>">
+          <input type="hidden" name="id"
+            value="<%= question.answers[i].id %>">
+
           <button type="submit">回答を削除</button>
+          <input type="hidden" name="returnParams" value="<%= returnParams %>">
+
         </form>
 
       </div>
-    <% } %>
 
-    <% if (question.answers.length === 0) { %>
-      <p>まだ回答がありません。</p>
-    <% } %>
-    <button type="button" onclick="history.back()">戻る</button>
-  </body>
+    </div>
+
+  </div>
+
+<% } %>
+
+<% if (question.answers.length === 0) { %>
+  <p>まだ回答がありません。</p>
+<% } %>
+
+
+</body>
 </html>

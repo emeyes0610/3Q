@@ -21,18 +21,80 @@ enum Category {
 }
 
 model question {
-  id Int @id @default(autoincrement())
-  title   String
-  text String
-  name String
-  category Category
-  answers  answer[]
+  id           Int      @id @default(autoincrement())
+  title        String
+  text         String
+  name         String
+  category     Category
+
+  answers      answer[] @relation("QuestionAnswers")
+
+  userId       Int
+  user         User     @relation(fields: [userId], references: [id])
+
+  resolved     Boolean  @default(false)
+  bestAnswerId Int?     @unique
+  bestAnswer   answer?  @relation("BestAnswer", fields: [bestAnswerId], references: [id], onDelete: SetNull)
 }
 
 model answer {
   id         Int      @id @default(autoincrement())
   text       String
   name       String
+
   questionId Int
-  question   question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  question   question @relation("QuestionAnswers", fields: [questionId], references: [id], onDelete: Cascade)
+
+  userId     Int
+  user       User     @relation(fields: [userId], references: [id])
+
+  bestFor    question? @relation("BestAnswer")
+  likes Like[]
+  notifications Notification[]
+}
+
+model User {
+  id        Int    @id @default(autoincrement())
+  studentId String @unique
+  name      String
+  password  String
+
+  questions question[]
+  answers   answer[]
+  likes Like[]
+  notifications Notification[]
+}
+
+model Like {
+  id       Int    @id @default(autoincrement())
+
+  userId   Int
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  answerId Int
+  answer   answer @relation(fields: [answerId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, answerId])
+}
+
+model Notification {
+  id         Int      @id @default(autoincrement())
+
+  userId     Int
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  answerId   Int      @unique
+  answer     answer   @relation(fields: [answerId], references: [id], onDelete: Cascade)
+
+  isRead     Boolean  @default(false)
+  createdAt  DateTime @default(now())
+}
+
+model Session {
+  sid    String   @id @db.VarChar
+  sess   Json     @db.Json
+  expire DateTime @db.Timestamp(6)
+
+  @@index([expire], map: "IDX_session_expire")
+  @@map("session")
 }

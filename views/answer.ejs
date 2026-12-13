@@ -1,24 +1,144 @@
 <!-- views/answer.ejs -->
 <!DOCTYPE html>
-<html>
+<html lang="ja">
   <head>
-    <title>anser</title>
-    <link rel="stylesheet" href="/stylesheets/style.css" />
+    <meta charset="UTF-8">
+    <title>回答を追加</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+
+    <style>
+      body {
+        font-family: "ヒラギノ角ゴ ProN W3",
+          HiraKakuProN-W3, 游ゴシック, "Yu Gothic",
+          メイリオ, Meiryo, Verdana, Helvetica,
+          Arial, sans-serif;
+        padding: 15px 50px;
+        color: #004c97;
+      }
+
+      h1 {
+        color: #004c97;
+        font-size: 30px;
+        margin: 0 0 20px;
+      }
+
+      h2 {
+        color: #004c97;
+        font-size: 20px;
+        margin: 20px 0;
+      }
+
+      p {
+        color: #004c97;
+        font-size: 15px;
+      }
+
+      .question-info {
+        padding-bottom: 15px;
+        border-bottom: 1px solid #cccccc;
+      }
+
+      .answer-form {
+        display: grid;
+        grid-template-columns: 120px 300px;
+        align-items: start;
+        gap: 15px;
+      }
+
+      .answer-form h3 {
+        margin: 0;
+        text-align: left;
+      }
+
+      input, textarea {
+        background-color: #ffffff;
+        color: #004c97;
+        border: 1px solid #15722c;
+        border-radius: 5px;
+        padding: 8px;
+      }
+
+      textarea {
+        height: 80px;
+      }
+
+      button {
+        background-color: #15722c;
+        color: #ffffff;
+        border: 1px solid #15722c;
+        border-radius: 5px;
+        padding: 6px 16px;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      button:hover {
+        background-color: #ffffff;
+        color: #15722c;
+      }
+
+      .answer-buttons {
+        grid-column: 2;
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+      }
+
+      .back-button {
+        background-color: #ffffff;
+        color: #15722c;
+      }
+
+      .back-button:hover {
+        background-color: #15722c;
+        color: #ffffff;
+      }
+
+      .author-label {
+        font-size: 16px;
+        font-weight: bold;
+      }
+
+      .author-name {
+        font-size: 16px;
+        font-weight: bold;
+        margin: 0;
+      }
+    </style>
   </head>
+
   <body>
-    <h2><%= question.title %></h2>
-    <p><%= question.text %></p>
+    <%- include('partials/header') %>
+
+    <div class="question-info">
+      <h1><%= question.title %></h1>
+      <p><%= question.text %></p>
+    </div>
+
     <h2>新しい回答を追加</h2>
-    <form method="post" action="/answer">
-        <input type="hidden" name="id" value="<%= question.id %>">
-        <h3>回答内容</h3>
-        <textarea name="text"></textarea>
-        <h3>回答者名</h3>
-        <input type="text" name="name">
-        <button type="submit">追加</button>
-    </form>
-        <button onclick="location.href='/detail?id=<%= question.id %>'">
-            戻る
+
+    <form method="post" action="/answer" class="answer-form">
+
+      <input type="hidden" name="id" value="<%= question.id %>">
+
+      <h3>回答内容</h3>
+      <textarea name="text"></textarea>
+
+      <label class="author-label">回答者名</label>
+      <p class="author-name"><%= user.name %></p>
+
+      <div class="answer-buttons">
+
+        <button type="button" class="back-button"
+          onclick="location.href='/detail?id=<%= question.id %>'">
+          戻る
         </button>
+
+        <button type="submit">追加</button>
+
+      </div>
+
+    </form>
+
   </body>
 </html>

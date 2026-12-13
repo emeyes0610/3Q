@@ -6,3 +6,223 @@ body {
 a {
   color: #00B7FF;
 }
+
+/* 解決済み */
+.resolved-label {
+  background-color: #15722c;
+  color: #ffffff;
+  padding: 4px 12px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: bold;
+  margin-left: 10px;
+}
+
+/* 未解決 */
+.unresolved-label {
+  background-color: #eeeeee;
+  color: #666666;
+  padding: 4px 12px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: bold;
+  margin-left: 10px;
+}
+
+/* 通知ボタン */
+.notification-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #15722c;
+  background-color: #ffffff;
+  border: 1px solid #15722c;
+  border-radius: 5px;
+  padding: 6px 16px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* 未読通知の件数 */
+.notification-count {
+  background-color: #F26522;
+  color: #ffffff;
+  border-radius: 50%;
+  min-width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+/* ホバー時 */
+.notification-button:hover {
+  background-color: #eef7ee;
+}
+
+.question-title-group {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.question-title-group .resolved-label,
+.question-title-group .unresolved-label {
+  margin-left: 0;
+  white-space: nowrap;
+}
+
+.question-title-group .resolved-label,
+.question-title-group .unresolved-label {
+  margin-left: 0;
+  white-space: nowrap;
+}
+
+/* 共通ヘッダー */
+.common-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 10px 0 20px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid #cccccc;
+}
+
+/* ロゴ */
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: #004c97;
+  text-decoration: none;
+}
+
+.logo-text {
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.logo-subtitle {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* 右側のナビゲーション */
+.header-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.header-nav form {
+  margin: 0;
+}
+
+.header-link {
+  color: #004c97;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.header-link:hover {
+  text-decoration: underline;
+}
+
+.header-user {
+  color: #004c97;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* ログアウトボタン */
+.common-header button {
+  background-color: #15722c;
+  color: #ffffff;
+  border: 1px solid #15722c;
+  border-radius: 5px;
+  padding: 6px 16px;
+  cursor: pointer;
+}
+
+.common-header button:hover {
+  background-color: #ffffff;
+  color: #15722c;
+}
+
+/* ヘッダー内の検索フォーム */
+.header-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  margin-right: auto;
+}
+
+.header-search input {
+  width: 180px;
+  padding: 8px 10px;
+  border: 1px solid #15722c;
+  border-radius: 5px;
+  font-size: 14px;
+  color: #004c97;
+  box-sizing: border-box;
+}
+
+.header-search button {
+  white-space: nowrap;
+}
+
+.header-logo {
+  flex-shrink: 0;
+}
+
+.header-nav {
+  margin-left: auto;
+}
+
+/* 戻るリンク */
+.back-link {
+  display: inline-block;
+  color: #15722c;
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: none;
+  margin-bottom: 20px;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* 共通ヘッダーのフォントを統一 */
+.common-header {
+  font-family: "Hiragino Kaku Gothic ProN",
+               "Hiragino Sans",
+               sans-serif;
+}
+
+.common-header .logo-text {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #004c97;
+}
+
+.common-header .logo-subtitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: #004c97;
+}
+
+.common-header .header-logo {
+  text-decoration: none;
+}
